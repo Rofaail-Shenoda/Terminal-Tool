@@ -30,21 +30,37 @@ def ccc(new_cc):
         except KeyError:
             print(f"bash: ccc: {new_cc}: No such list or object")
 
+def go_to_cc():
+    global cc
+
+    cc_apart = cc.split("/")
+    n_part = data[cc_apart[0]]
+    if len(cc_apart) > 1:
+        for part in cc_apart[1:]:
+            n_part = n_part[part]
+
+    return n_part
+
 def delete_object(name):
     global cc
     try:
         if cc != "~":
-            cc_apart = cc.split("/")
-            n_part = data[cc_apart[0]]
-            if len(cc_apart) > 1:
-                for part in cc_apart[1:]:
-                    n_part = n_part[part]
-            n_part.pop(name)
+            n_part = go_to_cc()
+            if isinstance(n_part[name], dict):
+                n_part.pop(name)
+            else:
+                print("this is not object")
         else:
-            data.pop(name)
-            cc = "~"
+            if isinstance(data[name], dict):
+                data.pop(name)
+                cc = "~"            
+            else:
+                print("this is not object")
+            
     except KeyError:
         print("this object doesn't exist")
+
+
 def create_object(name):
     global cc
     if name:
@@ -52,11 +68,7 @@ def create_object(name):
             data[name] = dict()
             cc = f"{name}"
         else:
-            cc_apart = cc.split("/")
-            n_part = data[cc_apart[0]]
-            if len(cc_apart) > 1:
-                for part in cc_apart[1:]:
-                    n_part = n_part[part]
+            n_part = go_to_cc()
             n_part[name] = dict()
             cc = f"{cc}/{name}"
 
@@ -67,11 +79,7 @@ def create_labled_point(**name_and_text):
     if cc == "~":
             data[name] = name_and_text[name]
     else:
-        cc_apart = cc.split("/")
-        n_part = data[cc_apart[0]]
-        if len(cc_apart) > 1:
-            for part in cc_apart[1:]:
-                n_part = n_part[part]
+        n_part = go_to_cc()
         n_part[name] = name_and_text[name]
         cc = f"{cc}"
 
@@ -85,11 +93,7 @@ def delete_labled_point(name):
             else:
                 print("this is not a point")
         else:
-            cc_apart = cc.split("/")
-            n_part = data[cc_apart[0]]
-            if len(cc_apart) > 1:
-                for part in cc_apart[1:]:
-                    n_part = n_part[part]
+            n_part = go_to_cc()
             if isinstance(n_part[name], str):
                 n_part.pop(name)
             else:
