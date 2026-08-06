@@ -101,6 +101,9 @@ def delete_labled_point(name):
     except KeyError:
         print("this point doesn't exist")
 
+def remove_all():
+    global data
+    data = {}
 
 
 with open("log.json", 'w') as log:

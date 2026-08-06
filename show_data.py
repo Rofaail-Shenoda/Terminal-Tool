@@ -26,7 +26,7 @@ def loos(co): # loop over objects
                 spaces -= last_os_len[depth]
 
             last_co_len = len(key)
-            print(f"{" " * spaces}|--> {key} depth = {depth}, last depth = {last_depth} len_co = {len(co)}")
+            print(f"{" " * spaces}|--> {key}")
 
             if len_co - 1:
                 len_co -= 1
@@ -43,14 +43,12 @@ def loos(co): # loop over objects
             elif depth < last_depth:
                 spaces -= last_os_len[depth]
                 
-            print(f"{" " * spaces}|--> {key} depth = {depth}, last depth = {last_depth} len_co = {len(co)}\n")
+            print(f"{" " * spaces}|--> {key}")
             last_depth = depth
             if not(len_co - 1):
                 depth -= 1
+                print()
             else:
                 len_co -= 1
             
 loos(data)
-
-print(last_os_len)
-print(data)
