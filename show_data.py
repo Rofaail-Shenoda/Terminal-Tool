@@ -8,6 +8,30 @@ last_depth = depth
 last_co = None # last currun object length
 last_os_len = [] # last objects length
 spaces = 0
+
+# the fathers len list = tfll
+tfll = []
+
+# create true & false list for fathers
+taflff = []
+
+def ctaflff(co):
+    global taflff
+    keys = list(co.keys())
+    len_co = len(co)
+    for key in keys:
+        if co[key]:
+            if len_co - 1:
+                taflff.append(True)
+                len_co -= 1
+            else:
+                taflff.append(False)
+            ctaflff(co[key])
+
+    return taflff
+
+print(ctaflff(data))
+
 def loos(co): # loop over objects
     global depth, last_depth, last_co, spaces
 
@@ -17,16 +41,16 @@ def loos(co): # loop over objects
         if co[key]:
             if depth == last_depth:
                 spaces += 0
-                # last_os_len.append( 5 + round( len(key) / 2 ))
+                last_os_len.append( 5 + round( len(key) / 2 ))
 
             elif depth > last_depth:
                 spaces += 5 + round(len(last_co)/2)
-                # last_os_len.append( 5 + round( len(key) / 2 ))
+                last_os_len.append( 5 + round( len(key) / 2 ))
+                tfll.append( round( len(last_co) / 2 ) + 5 )
+
             elif depth < last_depth:
                 spaces -= last_os_len[depth]
 
-            if not(last_co == None):
-                last_os_len.append(round(len(last_co)/2)+5)
 
             last_co = key
             print(f"{" " * spaces}|--> {key} depth = {depth} | last depth = {last_depth}")
@@ -40,9 +64,12 @@ def loos(co): # loop over objects
         else:
             if depth == last_depth:
                 spaces += 0
+
             elif depth > last_depth:
                 spaces += 5 + round(len(last_co)/2)
-                # last_os_len.append( 5 + round( len(key) / 2 ))
+                last_os_len.append( 5 + round( len(key) / 2 ))
+                tfll.append( round( len(last_co) / 2 ) + 5 )
+
             elif depth < last_depth:
                 spaces -= last_os_len[depth]
                 
@@ -53,9 +80,8 @@ def loos(co): # loop over objects
                 print()
             else:
                 len_co -= 1
-                last_os_len.append(round(len(last_co)/2)+5)
 
             
-loos(data)
+# loos(data)
 
-print(last_os_len)
+# print(tfll)
