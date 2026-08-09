@@ -12,25 +12,25 @@ spaces = 0
 # the fathers len list = tfll
 tfll = []
 
-# create true & false list for fathers
-taflff = []
+# create true & false list of fathers
+taflof = []
 
-def ctaflff(co):
-    global taflff
+def ctaflof(co):
+    global taflof
     keys = list(co.keys())
     len_co = len(co)
     for key in keys:
         if co[key]:
             if len_co - 1:
-                taflff.append(True)
+                taflof.append(True)
                 len_co -= 1
             else:
-                taflff.append(False)
-            ctaflff(co[key])
+                taflof.append(False)
+            ctaflof(co[key])
 
-    return taflff
+    return taflof
 
-print(ctaflff(data))
+print(ctaflof(data))
 
 def loos(co): # loop over objects
     global depth, last_depth, last_co, spaces
